@@ -53,6 +53,9 @@ export function Setup() {
       <button className="setup__split" onClick={() => go({ split: scenarioId })}>
         Split-screen demo
       </button>
+      <button className="setup__split" onClick={() => go({ fog: '1' })}>
+        Fog camera
+      </button>
 
       <p className="setup__safety">
         Driving aid only. You are responsible for driving safely. This build replays recorded GPS

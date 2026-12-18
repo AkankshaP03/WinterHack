@@ -1,11 +1,14 @@
 import { SCENARIOS } from './replay/scenarios'
 import { DriveScreen } from './ui/DriveScreen'
+import { FogScreen } from './ui/FogScreen'
 import { Setup } from './ui/Setup'
 import { SplitDemo } from './ui/SplitDemo'
 
-/** Routes by URL: ?split=<scenario>, ?scenario=&car=&t0=, or the start screen. */
+/** Routes by URL: ?fog, ?split=<scenario>, ?scenario=&car=&t0=, or the start screen. */
 export default function App() {
   const params = new URLSearchParams(window.location.search)
+
+  if (params.has('fog')) return <FogScreen />
 
   const split = SCENARIOS[params.get('split') ?? '']
   if (split) return <SplitDemo scenario={split} />

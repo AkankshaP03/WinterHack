@@ -13,7 +13,7 @@ import { FOG_BANDS, type FogBand } from './types'
 export interface Frame {
   width: number
   height: number
-  data: Uint8ClampedArray
+  data: Uint8ClampedArray<ArrayBuffer>
 }
 
 export interface HazeReading {
