@@ -1,0 +1,204 @@
+/* Night-driving theme: dark, high contrast, one big number, no animation except the hazard flash. */
+:root {
+  color-scheme: dark;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  --bg: #0b0f14;
+  --fg: #f2f5f8;
+  --muted: #9aa7b4;
+  --clear: #1f9d55;
+  --caution: #f0a500;
+  --danger: #e03131;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* ---- Start screen ---- */
+.setup {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.setup__title {
+  margin: 0;
+  font-size: 2.5rem;
+}
+.setup__tagline {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+.setup__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+.setup__field select {
+  font-size: 1rem;
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  background: #16202b;
+  color: var(--fg);
+  border: 1px solid #2b3a49;
+}
+.setup__start,
+.setup__split {
+  font-size: 1.25rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+.setup__start {
+  background: var(--clear);
+  color: #fff;
+}
+.setup__split {
+  background: #1d2a38;
+  color: var(--fg);
+}
+.setup__safety {
+  border-left: 4px solid var(--caution);
+  padding-left: 0.75rem;
+  color: var(--fg);
+}
+.setup__hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---- Drive screen ---- */
+.drive {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border-top: 0.75rem solid var(--state);
+}
+.drive--clear {
+  --state: var(--clear);
+}
+.drive--caution {
+  --state: var(--caution);
+}
+.drive--danger {
+  --state: var(--danger);
+}
+.drive--hazard {
+  --state: var(--danger);
+  animation: hazard-flash 0.8s steps(2, end) infinite;
+}
+@keyframes hazard-flash {
+  50% {
+    background: #5c0a0a;
+  }
+}
+.drive__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.drive__vehicle {
+  color: var(--fg);
+  font-weight: 700;
+}
+.drive__notice {
+  text-align: center;
+  font-size: 1.25rem;
+  color: var(--caution);
+}
+.advice,
+.hazard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.advice p,
+.hazard p {
+  margin: 0;
+}
+.advice__label {
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+.advice__speed {
+  font-size: clamp(6rem, 28vw, 14rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--state);
+  font-variant-numeric: tabular-nums;
+}
+.advice__unit {
+  font-size: 1.5rem;
+}
+.advice__band {
+  margin-top: 1rem !important;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+.hazard__title {
+  font-size: clamp(1.75rem, 7vw, 3rem);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.hazard__distance {
+  font-size: clamp(5rem, 24vw, 12rem);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.hazard__latency {
+  font-size: 1rem;
+  color: #ffd8d8;
+}
+.drive__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 1rem;
+  color: var(--muted);
+}
+.drive__reported {
+  color: var(--caution);
+  font-weight: 700;
+}
+
+/* ---- Split-screen demo ---- */
+.split {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+.split__pane {
+  width: 100%;
+  height: 100%;
+  min-height: 32rem;
+  border: 1px solid #2b3a49;
+  border-radius: 0.75rem;
+}

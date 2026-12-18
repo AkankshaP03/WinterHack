@@ -6,7 +6,7 @@ FogLine turns any phone on a car or truck dashboard into a fog co-pilot. It esti
 
 Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × AWS Builder Center, Bharat Builds Tour, 17–20 December 2026) by team **House of Three**.
 
-> **Status:** in active development during the hackathon. The design is complete; the app is being built. Features below are the plan for the submission, not finished work.
+> **Status:** in active development during the hackathon. Working now: the Pile-up Shield (hard-brake detection, the hairpin-safe "am I behind it" check, alerts and voice) running on replayed GPS traces, plus its AWS backend defined as code. Still to come: camera visibility estimation with Bedrock, the pre-trip briefing, and Polly voice clips.
 
 ![FogLine architecture](docs/fogline-architecture.png)
 
@@ -59,15 +59,53 @@ Everything runs on the AWS Free plan. Forecast data comes from [Open-Meteo](http
 
 ```
 docs/                          design document and architecture diagram
-web/                           phone web app (coming)
-amplify/                       AWS backend as code (coming)
-scripts/                       voice-clip generation and GPS replay tests (coming)
+web/                           phone web app (React, Vite, TypeScript)
+  src/core/                    pure FogLine logic shared with the backend, with unit tests
+  src/replay/                  synthetic GPS traces and the end-to-end replay test
+  src/adapters/                hazard transport (local or AWS AppSync) and voice
+  src/ui/                      start screen, drive screen, split-screen demo
+amplify/                       AWS backend as code (Amplify Gen 2): AppSync, Lambda, DynamoDB, Cognito
+docs/decisions.md              why we chose what we chose
+docs/tech-debt.md              every known shortcut, in the open
 Winter-Hacks-Project-Ideas.docx  ideas we considered before choosing FogLine
 ```
 
 ## Getting started
 
-Setup and run instructions will be added as the app and backend land.
+You need Node.js 22 or later.
+
+**Run the replay demo (no AWS account needed):**
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Open the URL Vite prints, then either:
+
+- press **Split-screen demo** to watch three vehicles side by side: car A brakes hard, car B behind it is warned within milliseconds, and car C on the other carriageway is not; or
+- open the page in two tabs, choose car A in one and car B in the other, and press **Start** in both within a few seconds.
+
+Both a Yamuna Expressway scenario and a Nilgiris ghat road with hairpin bends are included. FogLine uses replayed GPS traces here: never test it while driving.
+
+**Run the checks:**
+
+```bash
+cd web
+npm test            # unit tests and the end-to-end replay test
+npm run typecheck
+npm run lint
+```
+
+**Deploy the AWS backend** (needs AWS credentials on your machine):
+
+```bash
+npm install
+npx ampx sandbox
+```
+
+This writes `amplify_outputs.json`; the app then sends hazards through AWS AppSync automatically and says so on the drive screen. Add `?bus=local` to the URL to force the local transport.
 
 ## Documentation
 
