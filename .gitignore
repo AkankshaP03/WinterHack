@@ -1,0 +1,27 @@
+# Local-only Claude Code skills and settings
+.claude/
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# AWS Amplify Gen 2
+.amplify/
+amplify_outputs*.json
+
+# OS and editor
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# Office lock files
+~$*
