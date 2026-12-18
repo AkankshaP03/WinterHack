@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { createLocalHazardBus } from '../adapters/localHazardBus'
+import { createHazardBus } from '../adapters'
 import { createBrowserVoice, silentVoice } from '../adapters/voice'
 import { bandLabel } from '../core/advice'
 import { BRAKE_TO_ALERT_TARGET_MS } from '../core/constants'
@@ -18,7 +18,10 @@ interface Props {
  * the biggest element; the only animation is the hazard flash.
  */
 export function DriveScreen({ scenario, vehicle, t0Ms, muted }: Props) {
-  const bus = useMemo(() => createLocalHazardBus(), [])
+  const { bus, kind } = useMemo(
+    () => createHazardBus(new URLSearchParams(window.location.search)),
+    [],
+  )
   const voice = useMemo(() => (muted ? silentVoice : createBrowserVoice()), [muted])
   const view = useReplayDrive(scenario, vehicle, t0Ms, bus, voice)
   const alert = view.activeAlert
@@ -57,6 +60,9 @@ export function DriveScreen({ scenario, vehicle, t0Ms, muted }: Props) {
 
       <footer className="drive__footer">
         <span>Speed {view.speedKmh} km/h</span>
+        <span>
+          {kind === 'aws' ? 'Hazards via AWS AppSync' : 'Hazards via this computer (no backend)'}
+        </span>
         {view.braked && <span className="drive__reported">Hard brake reported to cars behind</span>}
         {view.phase === 'finished' && <span>Replay finished</span>}
       </footer>
