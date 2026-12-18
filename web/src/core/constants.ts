@@ -61,6 +61,8 @@ export const HAZARD_MERGE_DISTANCE_M = 200
 export const HAZARD_MERGE_WINDOW_MS = 60 * 1_000
 /** geohash precision 5 gives cells of roughly 5 km x 5 km. */
 export const GEOHASH_PRECISION = 5
+/** The server rejects reports whose phone clock is further than this from its own. */
+export const HAZARD_MAX_CLOCK_SKEW_MS = 2 * 60 * 1_000
 /** Plausibility cap for reported speeds, to reject bad or malicious input. */
 export const MAX_PLAUSIBLE_SPEED_KMH = 200
 

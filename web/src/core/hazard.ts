@@ -1,4 +1,12 @@
-import { HAZARD_TTL_MS, MAX_PLAUSIBLE_SPEED_KMH, TRAIL_MAX_POINTS } from './constants'
+import {
+  HAZARD_MERGE_DISTANCE_M,
+  HAZARD_MERGE_WINDOW_MS,
+  HAZARD_TTL_MS,
+  MAX_PLAUSIBLE_SPEED_KMH,
+  TRAIL_HEADING_TOLERANCE_DEG,
+  TRAIL_MAX_POINTS,
+} from './constants'
+import { distanceM, headingDiffDeg } from './geo'
 import { isFollowingOnTrail } from './trail'
 import { FOG_BANDS, type Hazard, type LatLon } from './types'
 
@@ -64,4 +72,23 @@ export function decideAlert(hazard: Hazard, me: ReceiverState): AlertDecision {
 export function roundDistanceForSpeechM(distanceM: number): number {
   if (distanceM < 100) return Math.max(10, Math.round(distanceM / 10) * 10)
   return Math.round(distanceM / 50) * 50
+}
+
+/**
+ * Finds a stored hazard that a new report should be merged into: the same
+ * report retried (same id), or another car braking at the same spot, in the
+ * same direction, within a minute. Merging keeps one alert per pile-up
+ * instead of one per car, and the report count shows how sure we are.
+ */
+export function findMergeTarget(stored: readonly Hazard[], incoming: Hazard): Hazard | null {
+  const sameId = stored.find((h) => h.id === incoming.id)
+  if (sameId) return sameId
+  return (
+    stored.find(
+      (h) =>
+        Math.abs(incoming.createdAtMs - h.createdAtMs) <= HAZARD_MERGE_WINDOW_MS &&
+        distanceM(h, incoming) <= HAZARD_MERGE_DISTANCE_M &&
+        headingDiffDeg(h.headingDeg, incoming.headingDeg) <= TRAIL_HEADING_TOLERANCE_DEG,
+    ) ?? null
+  )
 }
