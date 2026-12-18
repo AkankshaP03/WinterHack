@@ -66,7 +66,43 @@ export const HAZARD_MAX_CLOCK_SKEW_MS = 2 * 60 * 1_000
 /** Plausibility cap for reported speeds, to reject bad or malicious input. */
 export const MAX_PLAUSIBLE_SPEED_KMH = 200
 
-// ---- Vision calls (design doc 9.1, 10) ----
+// ---- On-device haze score (design doc 9.1, skill 5.1) ----
+
+/** Frames are scaled to this width before scoring: enough detail, cheap on a phone. */
+export const HAZE_FRAME_WIDTH_PX = 512
+/** Dark-channel patch size, from He et al. (2009), "Single image haze removal using dark channel prior". */
+export const HAZE_PATCH_PX = 15
+/**
+ * Only the lower part of the frame is scored: the road. The sky is bright or
+ * hazy-looking even on a clear night (street lights, glow) and would skew the score.
+ */
+export const HAZE_ROI_TOP_FRACTION = 0.4
+/** Score a frame this often. */
+export const HAZE_SAMPLE_INTERVAL_MS = 500
+/** Exponential smoothing of the score, so one odd frame (a passing truck) does not flip the band. */
+export const HAZE_SMOOTHING_ALPHA = 0.3
+/**
+ * Upper score limit of each band, foggiest first; above the last one is 'over200'.
+ * Calibrated on the physics-based fog simulator (src/replay/fogScene.ts), not
+ * yet on real dashcam footage. TODO(akanksha): recalibrate on recorded clips.
+ */
+export const HAZE_BAND_MIN_SCORE = {
+  // Simulator scores at the band edges: 25 m 0.435, 50 m 0.344, 100 m 0.262,
+  // 200 m 0.198. Each threshold sits just below, so ties go to the foggier band.
+  under25: 0.43,
+  '25-50': 0.34,
+  '50-100': 0.26,
+  '100-200': 0.195,
+} as const
+/**
+ * Moving to a clearer band waits until the clearer reading has held this
+ * long; moving to a foggier band is immediate (FogLine rule 4: cautious by default).
+ */
+export const HAZE_CLEARER_HOLD_MS = 5_000
+/** Below this brightness spread (grey levels, 0-255) the frame is flat... */
+export const HAZE_BLOCKED_MAX_STDDEV = 6
+/** ...and below this mean brightness it is dark: a covered or blocked lens, not fog. */
+export const HAZE_BLOCKED_MAX_MEAN = 20
 
 /** Ask the cloud at least this often even if the haze band has not changed. */
 export const ASSESS_INTERVAL_MS = 15_000
