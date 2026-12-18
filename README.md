@@ -6,7 +6,7 @@ FogLine turns any phone on a car or truck dashboard into a fog co-pilot. It esti
 
 Built for [Winter Hacks](https://www.wemakedevs.org/aws/winter) (WeMakeDevs × AWS Builder Center, Bharat Builds Tour, 17–20 December 2026) by team **House of Three**.
 
-> **Status:** in active development during the hackathon. Working now: the Pile-up Shield (hard-brake detection, the hairpin-safe "am I behind it" check, alerts and voice) running on replayed GPS traces, plus its AWS backend defined as code. Still to come: camera visibility estimation with Bedrock, the pre-trip briefing, and Polly voice clips.
+> **Status:** in active development during the hackathon. Working now: the on-device fog camera (haze score from the camera, shown here on a physics-based fog simulator) and the Pile-up Shield (hard-brake detection, the hairpin-safe "am I behind it" check, alerts and voice) running on replayed GPS traces, plus its AWS backend defined as code. Still to come: the Bedrock visibility check, the pre-trip briefing, and Polly voice clips.
 
 ![FogLine architecture](docs/fogline-architecture.png)
 
@@ -86,6 +86,8 @@ Open the URL Vite prints, then either:
 
 - press **Split-screen demo** to watch three vehicles side by side: car A brakes hard, car B behind it is warned within milliseconds, and car C on the other carriageway is not; or
 - open the page in two tabs, choose car A in one and car B in the other, and press **Start** in both within a few seconds.
+
+Press **Fog camera** to watch the on-device haze score follow simulated fog rolling in and lifting, with the safe speed and voice changing as it goes. It can also use the phone's rear camera or a recorded video file.
 
 Both a Yamuna Expressway scenario and a Nilgiris ghat road with hairpin bends are included. FogLine uses replayed GPS traces here: never test it while driving.
 

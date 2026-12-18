@@ -11,3 +11,5 @@ Every shortcut is listed here and marked `TODO(owner)` in code. Nothing hidden.
 | `BrakeToAlertMs` is not yet sent to CloudWatch | Shown on screen only | Log it as a CloudWatch embedded metric from a small Lambda or from report-hazard |
 | The Amplify backend is typechecked but not yet deployed | No AWS credentials on the build machine | Run `npx ampx sandbox` and the replay against AppSync |
 | Web bundle includes aws-amplify even on the local bus | Simpler code | Load the AppSync adapter with a dynamic import |
+| Haze band thresholds are calibrated on the fog simulator only (`HAZE_BAND_MIN_SCORE`) | No recorded fog footage yet | Record clips from a parked car or passenger seat in fog, measure scores, recalibrate |
+| Live camera and video-file sources not yet tried on a phone | The in-app browser blocks the camera; only the simulator was checked | Test on Android Chrome and iOS Safari over HTTPS (Amplify Hosting) |

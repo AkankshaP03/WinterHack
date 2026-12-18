@@ -21,3 +21,9 @@ The drive screen shows which transport is in use.
 
 ## 5. Provisioned 5/5 capacity on the Hazards table (18 Dec 2026)
 On-demand capacity is not part of DynamoDB's always-free allowance; 5 read and 5 write units are, and are far more than a demo needs.
+
+## 6. Fog simulator for calibrating the haze score (18 Dec 2026)
+We may not film in fog before the deadline, and never while driving. A physics-based simulator (Koschmieder's law, headlight-lit fog) gives frames at a known visibility, so the haze thresholds can be calibrated and tested now. Real clips will recalibrate them.
+
+## 7. One-sided band changes (18 Dec 2026)
+Worse fog changes the advice at once; clearer fog must hold for 5 s. A wrong "slow down" costs seconds, a wrong "speed up" can cost a crash (FogLine rule 4).
