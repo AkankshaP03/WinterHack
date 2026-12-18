@@ -53,8 +53,10 @@ export function simulate(scenario: Scenario, stepS = 1): SimulationResult {
       if (report) {
         reports.push(report)
         const cell = hazardCell(report)
-        for (const other of agents.values()) {
-          if (other.listeningCells().includes(cell)) other.receive(report)
+        for (const [otherId, other] of agents) {
+          if (other.listeningCells().includes(cell)) {
+            alertsByVehicle[otherId]!.push(...other.receive(report, t * 1000))
+          }
         }
       }
     }

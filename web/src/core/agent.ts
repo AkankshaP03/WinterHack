@@ -51,11 +51,17 @@ export class PhoneAgent {
     return this.last ? geohashWithNeighbours(this.last.position, GEOHASH_PRECISION) : []
   }
 
-  /** A hazard heard from the network. Kept until it expires, so a car still far back is warned once it gets close. */
-  receive(hazard: Hazard): void {
-    if (hazard.reporterId === this.reporterId) return
+  /**
+   * A hazard heard from the network. It is checked straight away against the
+   * last known position, so the alert does not wait for the next GPS fix, and
+   * then kept until it expires, so a car still far back is warned once it
+   * gets close.
+   */
+  receive(hazard: Hazard, nowMs: number): Alert[] {
+    if (hazard.reporterId === this.reporterId) return []
     const existing = this.hazards.get(hazard.id)
     if (!existing || hazard.reports > existing.reports) this.hazards.set(hazard.id, hazard)
+    return this.last ? this.checkAlerts({ ...this.last, tMs: nowMs }) : []
   }
 
   /** Processes one GPS and motion fix. */
